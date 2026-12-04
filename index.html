@@ -791,12 +791,11 @@ $$(".ticket").forEach(t => {
 /* ---------------- step-by-step RSVP ---------------- */
 (() => {
   const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScalKVeMXhxqzSNFdgHmA5D5qHKPYRNVAvbar9eKROxsWhyYg/formResponse";
-  const F = { name:"entry.1404960528", attend:"entry.1884162404", part:"entry.39455964", guests:"entry.659286681", phone:"entry.1103857353" };
+  const F = { name:"entry.1404960528", attend:"entry.1884162404", guests:"entry.659286681", phone:"entry.1103857353" };
   const YES = "Yes, joyfully attending!", NO = "Sorry, can't make it";
-  const PARTS = [["Both baptism and reception", "Both", "baptism and party", "⛪🎈"], ["Baptism only (San Lorenzo Ruiz Parish)", "Baptism only", "9 AM at the parish", "⛪"], ["Reception only (McDonald's San Lorenzo)", "Party only", "1 PM at McDonald's", "🎈"]];
-  const s = { name: "", attend: "", part: PARTS[0][0], guests: 1, phone: "" };
+  const s = { name: "", attend: "", guests: 1, phone: "" };
   const stage = $("#stage"), paws = $("#paws");
-  const flow = () => s.attend === NO ? ["name", "attend", "send"] : ["name", "attend", "part", "guests", "send"];
+  const flow = () => s.attend === NO ? ["name", "attend", "send"] : ["name", "attend", "guests", "send"];
   let cur = "name", dir = 1, rendered = false;
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const first = () => esc(s.name.trim().split(/\s+/)[0] || "friend");
@@ -821,14 +820,12 @@ $$(".ticket").forEach(t => {
           <button class="pick ${s.attend === YES ? "sel" : ""}" data-attend="${YES}" type="button"><span class="big">🧸</span>Yes, I'll be there</button>
           <button class="pick no ${s.attend === NO ? "sel" : ""}" data-attend="${NO}" type="button"><span class="big">🥺</span>Sorry, I can't</button>
         </div>${nav("")}`;
-    if (cur === "part") h = `<p class="q">Which part will you join?</p>
-        <div class="cards">${PARTS.map(([v, t, sub, ic]) => `<button class="pick ${s.part === v ? "sel" : ""}" data-part="${v}" type="button"><span>${ic} ${t}</span><small>${sub}</small></button>`).join("")}</div>${nav("")}`;
     if (cur === "guests") h = `<p class="q">How many of you are coming?</p><p class="q-sub">Count yourself too</p>
         <div class="stepper"><button type="button" data-g="-1" aria-label="Fewer">−</button><output id="g-out">${s.guests === 6 ? "6+" : s.guests}</output><button type="button" data-g="1" aria-label="More">+</button></div>
         <div class="crowd" id="crowd">${'<span class="mini"></span>'.repeat(s.guests)}</div>${nav("Next →")}`;
     if (cur === "send") h = `<p class="q">${s.attend === YES ? "Yay! Last thing" : "Thanks for telling us"}</p><p class="q-sub">Your mobile number, in case we need to reach you (optional)</p>
         <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0917 123 4567" value="${esc(s.phone)}" aria-label="Mobile number, optional">
-        <div class="summary">${esc(s.name)}: ${s.attend === YES ? `coming · ${PARTS.find(p => p[0] === s.part)[1].toLowerCase()} · ${s.guests === 6 ? "6 or more" : s.guests} ${s.guests === 1 ? "guest" : "guests"}` : "can't make it"}</div>
+        <div class="summary">${esc(s.name)}: ${s.attend === YES ? `coming · ${s.guests === 6 ? "6 or more" : s.guests} ${s.guests === 1 ? "guest" : "guests"}` : "can't make it"}</div>
         <p class="error" id="err"></p>
         <div class="nav"><button class="back" type="button" data-back>← Back</button><button class="btn" type="button" id="send">Send my RSVP</button></div>`;
     if (cur === "done") h = s.attend === YES
@@ -851,7 +848,6 @@ $$(".ticket").forEach(t => {
       bear.say(s.attend === YES ? "Yay" : "Aww, okay");
       return setTimeout(next, 350);
     }
-    if (t.dataset.part) { s.part = t.dataset.part; $$(".pick", stage).forEach(p => p.classList.toggle("sel", p === t)); return setTimeout(next, 300); }
     if (t.dataset.g) {
       s.guests = Math.max(1, Math.min(6, s.guests + +t.dataset.g));
       $("#g-out").textContent = s.guests === 6 ? "6+" : s.guests;
@@ -879,7 +875,7 @@ $$(".ticket").forEach(t => {
     const data = new URLSearchParams();
     data.append(F.name, s.name);
     data.append(F.attend, s.attend);
-    if (s.attend === YES) { data.append(F.part, s.part); data.append(F.guests, s.guests === 6 ? "6 or more" : String(s.guests)); }
+    if (s.attend === YES) { data.append(F.guests, s.guests === 6 ? "6 or more" : String(s.guests)); }
     if (s.phone) data.append(F.phone, s.phone);
     btn.disabled = true; btn.textContent = "Sending…";
     try {
