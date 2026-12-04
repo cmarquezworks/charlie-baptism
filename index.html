@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://cmarquezworks.github.io/charlie-baptism/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='8' cy='9' r='6' fill='%23b07f52'/%3E%3Ccircle cx='24' cy='9' r='6' fill='%23b07f52'/%3E%3Ccircle cx='16' cy='19' r='12' fill='%23b07f52'/%3E%3Ccircle cx='16' cy='20' r='7' fill='%23f3dcc0'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="img/sm/pool-1.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -175,7 +176,7 @@
 
   /* photo table */
   .photos-sec{background:var(--sky-2);overflow:hidden}
-  .table{position:relative;max-width:1100px;height:580px;margin:0 auto;border-radius:32px;background:#f6e3c4;
+  .table{position:relative;max-width:1100px;height:860px;margin:0 auto;border-radius:32px;background:#f6e3c4;
          background-image:radial-gradient(rgba(150,110,60,.08) 1.5px,transparent 1.5px);background-size:16px 16px;box-shadow:inset 0 0 0 8px #e9cfa6;touch-action:none}
   .table .polaroid{position:absolute;width:200px;cursor:grab;touch-action:none;transition:box-shadow 200ms var(--ease),scale 200ms var(--ease)}
   .table .polaroid.dragging{cursor:grabbing;box-shadow:0 22px 40px rgba(0,0,0,.28);scale:1.06}
@@ -302,7 +303,7 @@
     .ticket .flip-hint{bottom:14px}
     .landmark{flex-direction:column;text-align:center;gap:12px;padding:20px}
     .gift{flex-direction:column;text-align:center;gap:12px;padding:20px}
-    .table{height:1000px}
+    .table{height:1400px}
     .table .polaroid{width:150px;padding:8px 8px 34px}
     .table .polaroid figcaption{font-size:17px;bottom:7px}
     .note{width:140px;font-size:18px}
@@ -368,7 +369,7 @@
     </div>
     <figure class="polaroid" id="heroPhoto" title="Tap for another photo">
       <span class="tape" aria-hidden="true"></span>
-      <img src="img/pool-1.webp" alt="Charlie laughing in a dinosaur swimsuit">
+      <img src="img/sm/pool-1.webp" alt="Charlie laughing in a dinosaur swimsuit" fetchpriority="high" decoding="async">
       <figcaption>our little dino</figcaption>
       <span class="sticker">tap me</span>
     </figure>
@@ -472,13 +473,16 @@
     <p class="tip">Drag the photos around, tap one to see it big</p>
   </div>
   <div class="table" id="table">
-    <figure class="polaroid" data-rot="-6"><span class="tape"></span><img src="img/beanie.webp" alt="Charlie in a blue beanie with pom-pom ears" style="object-position:50% 45%"><figcaption>cozy bear hat</figcaption></figure>
-    <figure class="polaroid" data-rot="4"><span class="tape" style="background:rgba(155,214,123,.85)"></span><img src="img/pool-2.webp" alt="Charlie smiling at the pool"><figcaption>big smiles</figcaption></figure>
-    <figure class="polaroid" data-rot="-2"><span class="tape" style="background:rgba(255,122,89,.6)"></span><img src="img/pool-1.webp" alt="Charlie laughing in a dinosaur swimsuit" style="object-position:50% 35%"><figcaption>pool day</figcaption></figure>
-    <figure class="polaroid" data-rot="3"><span class="tape" style="background:rgba(191,227,255,.95)"></span><img src="img/poolside.webp" alt="Charlie sitting by the pool" style="object-position:50% 40%"><figcaption>poolside</figcaption></figure>
-    <figure class="polaroid" data-rot="-4"><span class="tape" style="background:rgba(255,158,196,.75)"></span><img src="img/dino-cap.webp" alt="Charlie in a dinosaur cap" style="object-position:50% 40%"><figcaption>dino cap</figcaption></figure>
-    <figure class="polaroid" data-rot="2"><span class="tape"></span><img src="img/bib.webp" alt="Charlie smiling in his bib" style="object-position:50% 45%"><figcaption>that smile</figcaption></figure>
-    <figure class="polaroid" data-rot="-3"><span class="tape" style="background:rgba(155,214,123,.85)"></span><img src="img/smooch.webp" alt="Charlie getting a kiss on the cheek" style="object-position:50% 35%"><figcaption>smooches</figcaption></figure>
+    <figure class="polaroid" data-rot="-6"><span class="tape"></span><img src="img/sm/beanie.webp" data-full="img/beanie.webp" loading="lazy" decoding="async" alt="Charlie in a blue beanie with pom-pom ears" style="object-position:50% 45%"><figcaption>cozy bear hat</figcaption></figure>
+    <figure class="polaroid" data-rot="4"><span class="tape" style="background:rgba(155,214,123,.85)"></span><img src="img/sm/pool-2.webp" data-full="img/pool-2.webp" loading="lazy" decoding="async" alt="Charlie smiling at the pool"><figcaption>big smiles</figcaption></figure>
+    <figure class="polaroid" data-rot="-2"><span class="tape" style="background:rgba(255,122,89,.6)"></span><img src="img/sm/pool-1.webp" data-full="img/pool-1.webp" loading="lazy" decoding="async" alt="Charlie laughing in a dinosaur swimsuit" style="object-position:50% 35%"><figcaption>pool day</figcaption></figure>
+    <figure class="polaroid" data-rot="3"><span class="tape" style="background:rgba(191,227,255,.95)"></span><img src="img/sm/poolside.webp" data-full="img/poolside.webp" loading="lazy" decoding="async" alt="Charlie sitting by the pool" style="object-position:50% 40%"><figcaption>poolside</figcaption></figure>
+    <figure class="polaroid" data-rot="-4"><span class="tape" style="background:rgba(255,158,196,.75)"></span><img src="img/sm/dino-cap.webp" data-full="img/dino-cap.webp" loading="lazy" decoding="async" alt="Charlie in a dinosaur cap" style="object-position:50% 40%"><figcaption>dino cap</figcaption></figure>
+    <figure class="polaroid" data-rot="2"><span class="tape"></span><img src="img/sm/bib.webp" data-full="img/bib.webp" loading="lazy" decoding="async" alt="Charlie smiling in his bib" style="object-position:50% 45%"><figcaption>that smile</figcaption></figure>
+    <figure class="polaroid" data-rot="-3"><span class="tape" style="background:rgba(155,214,123,.85)"></span><img src="img/sm/smooch.webp" data-full="img/smooch.webp" loading="lazy" decoding="async" alt="Charlie getting a kiss on the cheek" style="object-position:50% 35%"><figcaption>smooches</figcaption></figure>
+    <figure class="polaroid" data-rot="4"><span class="tape" style="background:rgba(255,201,74,.8)"></span><img src="img/sm/giggles.webp" data-full="img/giggles.webp" loading="lazy" decoding="async" alt="Charlie giggling in the pool" style="object-position:55% 100%"><figcaption>giggles</figcaption></figure>
+    <figure class="polaroid" data-rot="-5"><span class="tape" style="background:rgba(191,227,255,.95)"></span><img src="img/sm/pool-hug.webp" data-full="img/pool-hug.webp" loading="lazy" decoding="async" alt="Charlie being held in the pool" style="object-position:52% 50%"><figcaption>swim buddy</figcaption></figure>
+    <figure class="polaroid" data-rot="3"><span class="tape" style="background:rgba(255,122,89,.6)"></span><img src="img/sm/pool-gang.webp" data-full="img/pool-gang.webp" loading="lazy" decoding="async" alt="Charlie with family in the pool" style="object-position:50% 55%"><figcaption>pool squad</figcaption></figure>
     <div class="note" data-rot="5">Charlie loves the water, his bear hat, and smiling at everyone</div>
   </div>
 </section>
@@ -635,7 +639,7 @@ const confetti = (() => {
 // photo that changes on tap
 (() => {
   const fig = $("#heroPhoto"), img = $("img", fig), cap = $("figcaption", fig);
-  const pics = [["img/pool-1.webp", "our little dino", "50% 35%"], ["img/dino-cap.webp", "dino cap", "50% 40%"], ["img/beanie.webp", "cozy bear hat", "50% 45%"], ["img/bib.webp", "that smile", "50% 45%"], ["img/pool-2.webp", "big smiles", "50% 50%"], ["img/smooch.webp", "smooches", "50% 35%"], ["img/poolside.webp", "poolside", "50% 40%"]];
+  const pics = [["img/sm/pool-1.webp", "our little dino", "50% 35%"], ["img/sm/dino-cap.webp", "dino cap", "50% 40%"], ["img/sm/beanie.webp", "cozy bear hat", "50% 45%"], ["img/sm/bib.webp", "that smile", "50% 45%"], ["img/sm/pool-2.webp", "big smiles", "50% 50%"], ["img/sm/smooch.webp", "smooches", "50% 35%"], ["img/sm/poolside.webp", "poolside", "50% 40%"], ["img/sm/giggles.webp", "giggles", "55% 100%"]];
   let i = 0;
   fig.addEventListener("click", e => {
     i = (i + 1) % pics.length;
@@ -743,7 +747,7 @@ $$(".ticket").forEach(t => {
   let z = 10;
   function layout(){
     const W = table.clientWidth, H = table.clientHeight, mobile = W < 600;
-    const spots = mobile ? [[.03, .02], [.5, .04], [.04, .26], [.52, .27], [.03, .5], [.5, .52], [.04, .74], [.54, .77]] : [[.02, .04], [.48, .03], [.06, .52], [.25, .08], [.72, .06], [.29, .53], [.53, .5], [.79, .58]];
+    const spots = mobile ? [[.03, .012], [.5, .025], [.04, .178], [.52, .19], [.03, .343], [.5, .355], [.04, .508], [.52, .52], [.03, .673], [.5, .685], [.06, .845]] : [[.02, .03], [.27, .06], [.51, .02], [.75, .05], [.05, .36], [.29, .38], [.53, .35], [.77, .39], [.1, .69], [.42, .71], [.74, .73]];
     items.forEach((el, i) => {
       const [fx, fy] = spots[i];
       el.style.left = Math.min(fx * W, W - el.offsetWidth - 8) + "px";
@@ -773,7 +777,7 @@ $$(".ticket").forEach(t => {
       if (moved) { el.dataset.rot = (+el.dataset.rot + (Math.random() * 6 - 3)).toFixed(1); el.style.rotate = el.dataset.rot + "deg"; }
       else if (el.matches(".polaroid")) {
         const img = $("img", el);
-        lbImg.src = img.src; lbImg.alt = img.alt; lbCap.textContent = $("figcaption", el).textContent;
+        lbImg.src = img.dataset.full || img.src; lbImg.alt = img.alt; lbCap.textContent = $("figcaption", el).textContent;
         lb.classList.add("show");
       } else bear.say("Aww");
     };
