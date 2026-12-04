@@ -207,6 +207,17 @@
   .q-sub{text-align:center;color:var(--ink-2);margin-top:4px}
   .story input{width:100%;min-height:60px;margin-top:20px;font:24px var(--hand);text-align:center;padding:8px 16px;border:3px solid #e8dcc6;border-radius:18px;background:#fff;color:var(--ink);transition:border-color 160ms var(--ease)}
   .story input:focus{outline:none;border-color:var(--blue)}
+  .story textarea{width:100%;margin-top:20px;font:21px/1.35 var(--hand);padding:12px 16px;border:3px solid #e8dcc6;border-radius:18px;background:#fff;color:var(--ink);resize:vertical;min-height:120px;transition:border-color 160ms var(--ease)}
+  .story textarea:focus{outline:none;border-color:var(--blue)}
+  .counts{display:grid;gap:12px;margin-top:20px}
+  .count-row{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--sky-2);border-radius:18px;padding:12px 16px}
+  .count-row b{display:block;font:600 22px/1.1 var(--round);color:var(--ink)}
+  .count-row small{font-size:16px;color:var(--ink-2)}
+  .stepper.sm{margin-top:0;gap:8px}
+  .stepper.sm button{width:44px;height:44px;font-size:26px;box-shadow:0 4px 0 var(--blue-dk)}
+  .stepper.sm output{font-size:34px;min-width:56px}
+  .mini.kid{width:36px;height:36px;border-width:4px;align-self:flex-end}
+  .mini.kid::before,.mini.kid::after{width:14px;height:14px;top:-8px}
   .cards{display:grid;gap:12px;margin-top:20px}
   .cards.two{grid-template-columns:1fr 1fr}
   .pick{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:72px;padding:16px;border:3px solid #e8dcc6;border-radius:20px;background:#fff;
@@ -792,11 +803,15 @@ $$(".ticket").forEach(t => {
 /* ---------------- step-by-step RSVP ---------------- */
 (() => {
   const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLScalKVeMXhxqzSNFdgHmA5D5qHKPYRNVAvbar9eKROxsWhyYg/formResponse";
-  const F = { name:"entry.1404960528", attend:"entry.1884162404", guests:"entry.659286681", phone:"entry.1103857353" };
+  const F = { name:"entry.1404960528", attend:"entry.1884162404", adults:"entry.659286681", kids:"entry.911427503", phone:"entry.1103857353", msg:"entry.30432882" };
   const YES = "Yes, joyfully attending!", NO = "Sorry, can't make it";
-  const s = { name: "", attend: "", guests: 1, phone: "" };
+  const s = { name: "", attend: "", adults: 1, kids: 0, msg: "", phone: "" };
+  const A_MAX = 6, K_MAX = 10;
+  const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  const adultsTxt = () => s.adults >= A_MAX ? "6+ adults" : plural(s.adults, "adult", "adults");
+  const crowdHTML = () => '<span class="mini"></span>'.repeat(s.adults) + '<span class="mini kid"></span>'.repeat(s.kids);
   const stage = $("#stage"), paws = $("#paws");
-  const flow = () => s.attend === NO ? ["name", "attend", "send"] : ["name", "attend", "guests", "send"];
+  const flow = () => s.attend === NO ? ["name", "attend", "message", "send"] : ["name", "attend", "guests", "message", "send"];
   let cur = "name", dir = 1, rendered = false;
   const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const first = () => esc(s.name.trim().split(/\s+/)[0] || "friend");
@@ -821,12 +836,20 @@ $$(".ticket").forEach(t => {
           <button class="pick ${s.attend === YES ? "sel" : ""}" data-attend="${YES}" type="button"><span class="big">🧸</span>Yes, I'll be there</button>
           <button class="pick no ${s.attend === NO ? "sel" : ""}" data-attend="${NO}" type="button"><span class="big">🥺</span>Sorry, I can't</button>
         </div>${nav("")}`;
-    if (cur === "guests") h = `<p class="q">How many of you are coming?</p><p class="q-sub">Count yourself too</p>
-        <div class="stepper"><button type="button" data-g="-1" aria-label="Fewer">−</button><output id="g-out">${s.guests === 6 ? "6+" : s.guests}</output><button type="button" data-g="1" aria-label="More">+</button></div>
-        <div class="crowd" id="crowd">${'<span class="mini"></span>'.repeat(s.guests)}</div>${nav("Next →")}`;
+    if (cur === "guests") h = `<p class="q">How many of you are coming?</p><p class="q-sub">So we can save enough seats</p>
+        <div class="counts">
+          <div class="count-row"><div><b>Adults</b><small>Count yourself too</small></div>
+            <div class="stepper sm"><button type="button" data-who="adults" data-g="-1" aria-label="Fewer adults">−</button><output id="out-adults">${s.adults >= A_MAX ? "6+" : s.adults}</output><button type="button" data-who="adults" data-g="1" aria-label="More adults">+</button></div></div>
+          <div class="count-row"><div><b>Kids</b><small>Little ones welcome</small></div>
+            <div class="stepper sm"><button type="button" data-who="kids" data-g="-1" aria-label="Fewer kids">−</button><output id="out-kids">${s.kids}</output><button type="button" data-who="kids" data-g="1" aria-label="More kids">+</button></div></div>
+        </div>
+        <div class="crowd" id="crowd">${crowdHTML()}</div>${nav("Next →")}`;
+    if (cur === "message") h = `<p class="q">${s.attend === YES ? "Any message for Charlie?" : "Send Charlie a little message?"}</p><p class="q-sub">A wish, a prayer, or just hello (optional)</p>
+        <textarea id="f-msg" rows="4" maxlength="600" placeholder="Happy baptism and birthday, Charlie" aria-label="Message for Charlie, optional">${esc(s.msg)}</textarea>
+        ${nav(s.msg.trim() ? "Next →" : "Skip →")}`;
     if (cur === "send") h = `<p class="q">${s.attend === YES ? "Yay! Last thing" : "Thanks for telling us"}</p><p class="q-sub">Your mobile number, in case we need to reach you (optional)</p>
         <input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0917 123 4567" value="${esc(s.phone)}" aria-label="Mobile number, optional">
-        <div class="summary">${esc(s.name)}: ${s.attend === YES ? `coming · ${s.guests === 6 ? "6 or more" : s.guests} ${s.guests === 1 ? "guest" : "guests"}` : "can't make it"}</div>
+        <div class="summary">${esc(s.name)}: ${s.attend === YES ? `coming · ${adultsTxt()}${s.kids ? `, ${plural(s.kids, "kid", "kids")}` : ""}` : "can't make it"}${s.msg.trim() ? " · with a message for Charlie" : ""}</div>
         <p class="error" id="err"></p>
         <div class="nav"><button class="back" type="button" data-back>← Back</button><button class="btn" type="button" id="send">Send my RSVP</button></div>`;
     if (cur === "done") h = s.attend === YES
@@ -834,7 +857,7 @@ $$(".ticket").forEach(t => {
       : `<div class="done"><p class="q">Thank you, ${first()}</p><p>We'll miss you. Please keep Charlie in your prayers.</p></div>`;
     if (cur === "done") paws.innerHTML = flow().map(() => `<span class="on">${pawSVG}</span>`).join("");
     stage.innerHTML = `<div class="step ${dir < 0 ? "back" : ""}">${h}</div>`;
-    const inp = $("input", stage);
+    const inp = $("input, textarea", stage);
     if (inp && rendered && matchMedia("(pointer:fine)").matches) inp.focus({ preventScroll: true });
     rendered = true;
     const cal = $("[data-cal-done]", stage); if (cal) cal.addEventListener("click", () => $("[data-cal]").click());
@@ -850,9 +873,11 @@ $$(".ticket").forEach(t => {
       return setTimeout(next, 350);
     }
     if (t.dataset.g) {
-      s.guests = Math.max(1, Math.min(6, s.guests + +t.dataset.g));
-      $("#g-out").textContent = s.guests === 6 ? "6+" : s.guests;
-      $("#crowd").innerHTML = '<span class="mini"></span>'.repeat(s.guests);
+      if (t.dataset.who === "kids") s.kids = Math.max(0, Math.min(K_MAX, s.kids + +t.dataset.g));
+      else s.adults = Math.max(1, Math.min(A_MAX, s.adults + +t.dataset.g));
+      $("#out-adults").textContent = s.adults >= A_MAX ? "6+" : s.adults;
+      $("#out-kids").textContent = s.kids;
+      $("#crowd").innerHTML = crowdHTML();
       return;
     }
     if (t.dataset.next !== undefined) {
@@ -869,14 +894,19 @@ $$(".ticket").forEach(t => {
     if (e.target.id === "f-name") { e.preventDefault(); $("[data-next]", stage).click(); }
     if (e.target.id === "f-phone") { e.preventDefault(); $("#send").click(); }
   });
-  stage.addEventListener("input", e => { if (e.target.id === "f-name") s.name = e.target.value; if (e.target.id === "f-phone") s.phone = e.target.value; });
+  stage.addEventListener("input", e => {
+    if (e.target.id === "f-name") s.name = e.target.value;
+    if (e.target.id === "f-phone") s.phone = e.target.value;
+    if (e.target.id === "f-msg") { s.msg = e.target.value; const b = $("[data-next]", stage); if (b) b.textContent = s.msg.trim() ? "Next →" : "Skip →"; }
+  });
 
   async function send(btn){
     s.phone = $("#f-phone").value.trim();
     const data = new URLSearchParams();
     data.append(F.name, s.name);
     data.append(F.attend, s.attend);
-    if (s.attend === YES) { data.append(F.guests, s.guests === 6 ? "6 or more" : String(s.guests)); }
+    if (s.attend === YES) { data.append(F.adults, s.adults >= A_MAX ? "6 or more" : String(s.adults)); data.append(F.kids, String(s.kids)); }
+    if (s.msg.trim()) data.append(F.msg, s.msg.trim());
     if (s.phone) data.append(F.phone, s.phone);
     btn.disabled = true; btn.textContent = "Sending…";
     try {
