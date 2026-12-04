@@ -188,6 +188,10 @@
 
   /* rsvp storybook */
   .rsvp-sec{background:var(--cream)}
+  .gift{max-width:720px;margin:40px auto 0;display:flex;align-items:center;gap:20px;background:var(--paper);border:3px dashed var(--orange);border-radius:24px;padding:20px 28px}
+  .gift svg.cut{width:88px;flex:none;transform:rotate(-6deg)}
+  .gift p{color:var(--ink-2)}
+  .gift b{display:block;font:600 24px/1.2 var(--round);color:var(--ink);margin-bottom:4px}
   .story{max-width:620px;margin:0 auto;background:var(--paper);border-radius:28px;padding:28px 28px 32px;box-shadow:0 10px 0 #f0dfc0,0 20px 40px rgba(59,47,42,.1);position:relative;overflow:hidden}
   .paws{display:flex;justify-content:center;gap:10px;margin-bottom:20px}
   .paws span{width:30px;height:30px;opacity:.25;transition:opacity 300ms var(--ease),transform 300ms var(--ease)}
@@ -297,6 +301,7 @@
     .ticket .time{font-size:19px;white-space:nowrap}
     .ticket .flip-hint{bottom:14px}
     .landmark{flex-direction:column;text-align:center;gap:12px;padding:20px}
+    .gift{flex-direction:column;text-align:center;gap:12px;padding:20px}
     .table{height:1000px}
     .table .polaroid{width:150px;padding:8px 8px 34px}
     .table .polaroid figcaption{font-size:17px;bottom:7px}
@@ -486,6 +491,15 @@
   <div class="story" id="story">
     <div class="paws" id="paws" aria-hidden="true"></div>
     <div id="stage"></div>
+  </div>
+  <div class="gift">
+    <svg class="cut" viewBox="0 0 100 100" aria-hidden="true">
+      <path d="M50 26 C40 10 22 12 26 24 C29 32 44 30 50 26 C56 30 71 32 74 24 C78 12 60 10 50 26 Z" fill="#ff7a59" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="14" y="40" width="72" height="52" rx="4" fill="#5aa9e6" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="8" y="26" width="84" height="18" rx="4" fill="#bfe3ff" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="44" y="26" width="12" height="66" fill="#ffc94a" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+    </svg>
+    <p><b>A little note on gifts</b>Your presence is the best gift. If you'd like to bring something, Charlie already has plenty of toys, so anything other than toys would be lovely: clothes a size up, diapers, or books.</p>
   </div>
 </section>
 
