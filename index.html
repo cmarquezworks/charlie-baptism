@@ -158,8 +158,18 @@
   .ticket p{color:var(--ink-2)}
   .ticket .flip-hint{position:absolute;left:24px;bottom:18px;font-size:17px;color:var(--blue)}
   .party .flip-hint{color:var(--orange-dk)}
-  .ticket svg.doodle{position:absolute;right:22px;top:22px;width:64px;height:64px;transition:transform 400ms var(--ease)}
-  .ticket:hover svg.doodle{transform:rotate(-10deg) scale(1.08)}
+  svg.cut{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 6px 6px rgba(47,85,32,.25));overflow:visible}
+  .ticket svg.cut{position:absolute;right:18px;bottom:22px;width:136px;height:auto;transform:rotate(3deg);transition:transform 400ms var(--ease)}
+  .ticket.party svg.cut{transform:rotate(-3deg)}
+  .ticket:hover svg.cut{transform:rotate(-4deg) scale(1.06)}
+  .face-f > p,.face-f > h3{max-width:calc(100% - 150px)}
+  .face-b .near{font-size:17px;margin-top:-6px}
+  .face-b h3{font-size:28px}
+  .face-b{gap:10px;padding-top:16px;padding-bottom:16px}
+  .landmark{max-width:860px;margin:28px auto 0;display:flex;align-items:center;gap:24px;background:var(--paper);border-radius:24px;padding:16px 28px;box-shadow:0 8px 0 rgba(47,85,32,.25)}
+  .landmark svg.cut{width:150px;flex:none;transform:rotate(-2deg)}
+  .landmark p{color:var(--ink-2)}
+  .landmark b{display:block;font:600 24px/1.2 var(--round);color:var(--ink);margin-bottom:4px}
   .face-b .btn{width:100%}
   .face-b small{font-size:16px;color:var(--ink-2)}
 
@@ -281,7 +291,12 @@
     .hero .polaroid{width:min(76%,290px)}
     section{padding:44px 16px}
     .tickets{grid-template-columns:1fr}
-    .ticket{height:236px}
+    .ticket{height:264px}
+    .ticket svg.cut{width:104px;right:12px;bottom:40px}
+    .face-f > p,.face-f > h3{max-width:calc(100% - 112px)}
+    .ticket .time{font-size:19px;white-space:nowrap}
+    .ticket .flip-hint{bottom:14px}
+    .landmark{flex-direction:column;text-align:center;gap:12px;padding:20px}
     .table{height:1000px}
     .table .polaroid{width:150px;padding:8px 8px 34px}
     .table .polaroid figcaption{font-size:17px;bottom:7px}
@@ -366,7 +381,19 @@
   <div class="tickets">
     <div class="ticket" tabindex="0" role="button" aria-label="Baptism ticket. Flip for directions">
       <div class="face-f">
-        <svg class="doodle" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#2b6cb0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6v14M25 12h14M14 58V34l18-12 18 12v24M26 58V46a6 6 0 0112 0v12M8 58h48"/></svg>
+        <svg class="cut" viewBox="0 0 140 150" aria-hidden="true">
+          <ellipse cx="70" cy="136" rx="66" ry="10" fill="#7cc35a"/>
+          <rect x="84" y="26" width="34" height="108" fill="#fffdf7" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M80 28 L101 4 L122 28 Z" fill="#c8643b" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M94 54 v-6 a7 7 0 0 1 14 0 v6 Z" fill="#3b2f2a"/><circle cx="101" cy="52" r="4" fill="#ffc94a"/>
+          <path d="M94 92 v-8 a7 7 0 0 1 14 0 v8 Z" fill="#bfe3ff" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="14" y="62" width="72" height="72" fill="#fffdf7" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M8 64 L50 32 L92 64 Z" fill="#c8643b" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M50 8 V30 M42 16 H58" fill="none" stroke="#c99a1e" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="50" cy="78" r="8" fill="#bfe3ff" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M37 134 V110 a13 13 0 0 1 26 0 V134 Z" fill="#2b6cb0" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M22 104 v-10 a5 5 0 0 1 10 0 v10 Z M68 104 v-10 a5 5 0 0 1 10 0 v10 Z" fill="#bfe3ff" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
         <span class="badge">Morning</span>
         <h3>Baptism</h3>
         <p class="time">9:00 AM – 12:00 PM</p>
@@ -375,6 +402,7 @@
       </div>
       <div class="face-b">
         <h3>San Lorenzo Ruiz Parish</h3>
+        <p class="near">Brgy. Malitlit, Sta. Rosa · near Enchanted Kingdom</p>
         <a class="btn blue small" target="_blank" rel="noopener" href="https://maps.app.goo.gl/S1jd4sV8Thv3aEsM8">Open in Google Maps</a>
         <button class="btn ghost small" type="button" data-cal>Add to calendar</button>
         <small>Tap the card to flip back</small>
@@ -382,7 +410,22 @@
     </div>
     <div class="ticket party" tabindex="0" role="button" aria-label="Party ticket. Flip for directions">
       <div class="face-f">
-        <svg class="doodle" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#ff7a59" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M32 6c-9 0-15 7-15 15 0 10 9 17 15 19 6-2 15-9 15-19 0-8-6-15-15-15zM29 40h6l-3 4zM32 44c-4 6 4 9 0 16"/></svg>
+        <svg class="cut" viewBox="0 0 150 150" aria-hidden="true">
+          <ellipse cx="75" cy="136" rx="70" ry="10" fill="#7cc35a"/>
+          <path d="M22 64 C18 50 10 40 14 26 M30 64 C30 46 36 34 32 18" fill="none" stroke="#3b2f2a" stroke-width="1.5"/>
+          <ellipse cx="14" cy="18" rx="10" ry="12" fill="#5aa9e6" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <ellipse cx="32" cy="12" rx="10" ry="12" fill="#ffc94a" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="12" y="64" width="124" height="70" fill="#fff3d6" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="6" y="48" width="136" height="22" rx="6" fill="#e8452c" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="12" y="70" width="124" height="6" fill="#ffc72c"/>
+          <rect x="20" y="84" width="34" height="30" rx="3" fill="#bfe3ff" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="62" y="84" width="26" height="50" rx="3" fill="#bfe3ff" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="96" y="84" width="32" height="30" rx="3" fill="#bfe3ff" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="125" y="30" width="6" height="20" fill="#9a8f86"/>
+          <rect x="112" y="4" width="32" height="28" rx="6" fill="#e8452c" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M121 12 v8 M125 10 v10 M129 11 v9 M133 12 v8" stroke="#ffc72c" stroke-width="3" stroke-linecap="round"/>
+          <path d="M119 18 h18 l-3 10 h-12 Z" fill="#fff" stroke="#fff" stroke-width="1" stroke-linejoin="round"/>
+        </svg>
         <span class="badge">Afternoon</span>
         <h3>Party</h3>
         <p class="time">1:00 PM</p>
@@ -391,11 +434,29 @@
       </div>
       <div class="face-b">
         <h3>McDonald's San Lorenzo</h3>
+        <p class="near">A few steps from the church · near Enchanted Kingdom</p>
         <a class="btn small" target="_blank" rel="noopener" href="https://maps.app.goo.gl/1prQxT9KHzjg1Brq6">Open in Google Maps</a>
         <button class="btn ghost small" type="button" data-cal>Add to calendar</button>
         <small>Tap the card to flip back</small>
       </div>
     </div>
+  </div>
+  <div class="landmark">
+    <svg class="cut ek" viewBox="0 0 150 110" aria-hidden="true">
+          <ellipse cx="75" cy="100" rx="72" ry="8" fill="#7cc35a"/>
+          <path d="M28 98 L44 52 L60 98" fill="none" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="44" cy="52" r="34" fill="none" stroke="#ff7a59" stroke-width="4"/>
+          <path d="M44 18 V86 M10 52 H78 M20 28 L68 76 M68 28 L20 76" stroke="#ff7a59" stroke-width="2"/>
+          <circle cx="44" cy="18" r="5" fill="#5aa9e6" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="78" cy="52" r="5" fill="#ffc94a" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="44" cy="86" r="5" fill="#9bd67b" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle cx="10" cy="52" r="5" fill="#ff9ec4" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <circle cx="44" cy="52" r="5" fill="#fffdf7" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="84" y="52" width="56" height="46" fill="#fffdf7" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="80" y="40" width="16" height="58" fill="#fffdf7" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="128" y="40" width="16" height="58" fill="#fffdf7" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M78 42 L88 18 L98 42 Z M126 42 L136 18 L146 42 Z" fill="#2b6cb0" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <rect x="102" y="36" width="20" height="20" fill="#fffdf7" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 38 L112 12 L125 38 Z" fill="#ff7a59" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M112 12 V2 l9 4 -9 4" fill="#ffc94a" stroke="#3b2f2a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M104 98 V84 a8 8 0 0 1 16 0 V98 Z" fill="#c8643b" stroke="#3b2f2a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+    <p><b>Landmark: Enchanted Kingdom</b>The church and the McDo are just a few steps apart, right by Enchanted Kingdom in Sta. Rosa, Laguna.</p>
   </div>
 </section>
 
