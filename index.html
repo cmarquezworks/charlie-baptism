@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Charlie's Baptism · RSVP</title>
-<meta name="description" content="You're invited to the baptism of Derozan Charlie Marquez on Saturday, December 19, 2026. Please RSVP by December 12.">
-<meta property="og:title" content="You're invited to Charlie's Baptism">
+<title>Charlie's Baptism and 1st Birthday · RSVP</title>
+<meta name="description" content="You're invited to the baptism and 1st birthday of Derozan Charlie Marquez on Saturday, December 19, 2026. Please RSVP by December 12.">
+<meta property="og:title" content="You're invited to Charlie's Baptism and 1st Birthday">
 <meta property="og:description" content="Saturday, December 19, 2026 · San Lorenzo Ruiz Parish, 9 AM · Party at McDonald's San Lorenzo, 1 PM">
 <meta property="og:image" content="https://cmarquezworks.github.io/charlie-baptism/img/share.jpg">
 <meta property="og:image:width" content="1200">
@@ -107,7 +107,7 @@
   
   .hero-in{position:relative;z-index:3;max-width:1040px;margin:0 auto;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:40px}
   .kicker{font-size:24px;color:var(--blue)}
-  h1{font-family:var(--round);font-weight:600;font-size:clamp(54px,8vw,104px);line-height:.92;color:var(--orange);text-shadow:4px 4px 0 #fff;margin-top:4px;user-select:none}
+  h1{font-family:var(--round);font-weight:600;font-size:clamp(44px,6.2vw,84px);line-height:.92;color:var(--orange);text-shadow:4px 4px 0 #fff;margin-top:4px;user-select:none}
   h1 .w{display:inline-block;white-space:nowrap}
   h1 .l{display:inline-block;cursor:pointer;transition:color 200ms}
   h1 .l.jump{animation:jump 520ms var(--ease)}
@@ -337,7 +337,7 @@
         <span class="frame"></span>
         <small>You are invited to</small>
         <div class="face" aria-hidden="true"></div>
-        <h2>Charlie's<br>Baptism <span class="amp">&amp;</span><br>1st Birthday</h2>
+        <h2>Charlie's<br>Baptism <span class="amp">and</span><br>1st Birthday</h2>
         <span class="tap">Tap to open</span>
       </div>
       <div class="lid-in"><div class="in-face"></div><span>Derozan Charlie Marquez</span></div>
@@ -354,7 +354,7 @@
   <div class="hero-in">
     <div class="hero-text">
       <p class="kicker">You're invited to</p>
-      <h1 id="title">Charlie's Baptism</h1>
+      <h1 id="title">Charlie's Baptism and 1st&nbsp;Birthday</h1>
       <p class="full">Derozan Charlie Marquez · Saturday, December 19, 2026</p>
       <div class="countdown" aria-label="Time until the baptism">
         <div><b id="cd-d">–</b><small>days</small></div>
@@ -717,8 +717,8 @@ $$("[data-cal]").forEach(b => b.addEventListener("click", e => {
     "BEGIN:VEVENT", `UID:${uid}@derozan-baptism`, "DTSTAMP:20261204T000000Z", `DTSTART:${start}`, `DTEND:${end}`,
     `SUMMARY:${title}`, `LOCATION:${loc}`, `DESCRIPTION:Directions: ${url}`, "END:VEVENT"].join("\r\n");
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Marquez family//Derozan baptism//EN",
-    ev("baptism", "20261219T010000Z", "20261219T040000Z", "Charlie's Baptism", "San Lorenzo Ruiz Parish", "https://maps.app.goo.gl/S1jd4sV8Thv3aEsM8"),
-    ev("party", "20261219T050000Z", "20261219T070000Z", "Charlie's Baptism party", "McDonald's San Lorenzo", "https://maps.app.goo.gl/1prQxT9KHzjg1Brq6"),
+    ev("baptism", "20261219T010000Z", "20261219T040000Z", "Charlie's Baptism and 1st Birthday · Church", "San Lorenzo Ruiz Parish", "https://maps.app.goo.gl/S1jd4sV8Thv3aEsM8"),
+    ev("party", "20261219T050000Z", "20261219T070000Z", "Charlie's Baptism and 1st Birthday · Party", "McDonald's San Lorenzo", "https://maps.app.goo.gl/1prQxT9KHzjg1Brq6"),
     "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
