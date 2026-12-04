@@ -1,0 +1,35 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Marquez family//Charlie baptism//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Charlie's Baptism and 1st Birthday
+BEGIN:VEVENT
+UID:church@charlie-baptism
+DTSTAMP:20261204T000000Z
+DTSTART:20261219T010000Z
+DTEND:20261219T040000Z
+SUMMARY:Charlie's Baptism and 1st Birthday · Church
+LOCATION:San Lorenzo Ruiz Parish\, Sta. Rosa\, Laguna
+DESCRIPTION:Directions: https://maps.app.goo.gl/S1jd4sV8Thv3aEsM8
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Charlie's Baptism and 1st Birthday · Church
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:party@charlie-baptism
+DTSTAMP:20261204T000000Z
+DTSTART:20261219T050000Z
+DTEND:20261219T070000Z
+SUMMARY:Charlie's Baptism and 1st Birthday · Party
+LOCATION:McDonald's San Lorenzo\, Sta. Rosa\, Laguna
+DESCRIPTION:Directions: https://maps.app.goo.gl/1prQxT9KHzjg1Brq6
+BEGIN:VALARM
+TRIGGER:-PT2H
+ACTION:DISPLAY
+DESCRIPTION:Charlie's Baptism and 1st Birthday · Party
+END:VALARM
+END:VEVENT
+END:VCALENDAR

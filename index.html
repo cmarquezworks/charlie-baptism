@@ -183,6 +183,18 @@
   .table .polaroid figcaption{font-size:18px;bottom:8px}
   .table .polaroid.dragging{cursor:grabbing;box-shadow:0 22px 40px rgba(0,0,0,.28);scale:1.06}
   .note{position:absolute;width:160px;padding:14px;background:#fff4a8;box-shadow:0 8px 16px rgba(0,0,0,.12);font-size:21px;line-height:1.2;cursor:grab;touch-action:none}
+  .cal-sheet{position:fixed;inset:0;z-index:95;background:rgba(43,58,85,.55);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity 220ms var(--ease)}
+  .cal-sheet[hidden]{display:none}
+  .cal-sheet.show{opacity:1}
+  .cal-card{width:min(100%,420px);background:var(--paper);border-radius:24px;padding:24px;text-align:center;box-shadow:0 20px 48px rgba(0,0,0,.25);transform:translateY(12px);transition:transform 300ms var(--ease)}
+  .cal-sheet.show .cal-card{transform:none}
+  .cal-title{font:600 26px/1.1 var(--round);color:var(--ink)}
+  .cal-sub{color:var(--ink-2);margin-top:2px}
+  .cal-label{font:500 16px/1 var(--round);color:var(--ink-2);margin:20px 0 10px}
+  .cal-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .cal-opts .btn,.cal-ics{width:100%;padding:0 12px}
+  .cal-close{margin-top:18px;font:500 18px var(--round);color:var(--blue);background:none;min-height:44px;padding:0 16px}
+  @media (max-width:760px){.cal-sheet{place-items:end center}.cal-card{border-radius:24px 24px 16px 16px}}
   .lightbox{position:fixed;inset:0;z-index:90;background:rgba(43,58,85,.82);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity 250ms var(--ease)}
   .lightbox.show{opacity:1;pointer-events:auto}
   .lightbox .polaroid{width:min(92vw,520px);transform:rotate(-2deg) scale(.9);transition:transform 350ms var(--ease)}
@@ -543,6 +555,20 @@
   The Marquez family
 </footer>
 
+<div class="cal-sheet" id="calSheet" hidden role="dialog" aria-modal="true" aria-labelledby="calTitle">
+  <div class="cal-card">
+    <p class="cal-title" id="calTitle">Add to your calendar</p>
+    <p class="cal-sub">Saturday, December 19, 2026</p>
+    <p class="cal-label">Google Calendar</p>
+    <div class="cal-opts">
+      <a class="btn blue small" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Charlie%27s%20Baptism%20and%201st%20Birthday%20%C2%B7%20Church&amp;dates=20261219T010000Z/20261219T040000Z&amp;location=San%20Lorenzo%20Ruiz%20Parish%2C%20Sta.%20Rosa%2C%20Laguna&amp;details=Directions%3A%20https%3A//maps.app.goo.gl/S1jd4sV8Thv3aEsM8&amp;ctz=Asia/Manila">Church · 9 AM</a>
+      <a class="btn small" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Charlie%27s%20Baptism%20and%201st%20Birthday%20%C2%B7%20Party&amp;dates=20261219T050000Z/20261219T070000Z&amp;location=McDonald%27s%20San%20Lorenzo%2C%20Sta.%20Rosa%2C%20Laguna&amp;details=Directions%3A%20https%3A//maps.app.goo.gl/1prQxT9KHzjg1Brq6&amp;ctz=Asia/Manila">Party · 1 PM</a>
+    </div>
+    <p class="cal-label">iPhone or Outlook</p>
+    <a class="btn ghost small cal-ics" href="charlie.ics">Add both to Calendar</a>
+    <button class="cal-close" type="button" data-close>Close</button>
+  </div>
+</div>
 <div class="lightbox" id="lightbox" role="dialog" aria-label="Photo"><figure class="polaroid"><img alt=""><figcaption></figcaption></figure></div>
 <canvas id="confetti"></canvas>
 
@@ -741,22 +767,17 @@ $("#sun").addEventListener("click", e => { const s = e.currentTarget; s.classLis
 })();
 
 /* ---------------- add to calendar ---------------- */
-$$("[data-cal]").forEach(b => b.addEventListener("click", e => {
-  e.stopPropagation();
-  const ev = (uid, start, end, title, loc, url) => [
-    "BEGIN:VEVENT", `UID:${uid}@derozan-baptism`, "DTSTAMP:20261204T000000Z", `DTSTART:${start}`, `DTEND:${end}`,
-    `SUMMARY:${title}`, `LOCATION:${loc}`, `DESCRIPTION:Directions: ${url}`, "END:VEVENT"].join("\r\n");
-  const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Marquez family//Derozan baptism//EN",
-    ev("baptism", "20261219T010000Z", "20261219T040000Z", "Charlie's Baptism and 1st Birthday · Church", "San Lorenzo Ruiz Parish", "https://maps.app.goo.gl/S1jd4sV8Thv3aEsM8"),
-    ev("party", "20261219T050000Z", "20261219T070000Z", "Charlie's Baptism and 1st Birthday · Party", "McDonald's San Lorenzo", "https://maps.app.goo.gl/1prQxT9KHzjg1Brq6"),
-    "END:VCALENDAR"].join("\r\n");
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
-  a.download = "derozan-baptism.ics";
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  bear.say("See you on the 19th");
-}));
+(() => {
+  const sheet = $("#calSheet");
+  const open = e => { e.stopPropagation(); sheet.hidden = false; requestAnimationFrame(() => sheet.classList.add("show")); $("a", sheet).focus({ preventScroll: true }); };
+  const close = () => { sheet.classList.remove("show"); setTimeout(() => { sheet.hidden = true; }, 250); };
+  $$("[data-cal]").forEach(b => b.addEventListener("click", open));
+  sheet.addEventListener("click", e => {
+    if (e.target === sheet || e.target.closest("[data-close]")) return close();
+    if (e.target.closest("a")) { bear.say("See you on the 19th"); setTimeout(close, 300); }
+  });
+  addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) close(); });
+})();
 
 /* ---------------- smooth scroll ---------------- */
 $$("[data-scroll]").forEach(a => a.addEventListener("click", e => {
